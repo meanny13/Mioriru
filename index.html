@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>miori studio - Welcome to my shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Mitr:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Mitr', 'sans-serif'],
+                        heading: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        theme: {
+                            bg: '#FAFAFC',
+                            card: '#FFFFFF',
+                            textDark: '#332E3A',
+                            textMuted: '#6B6670',
+                            noteBg: '#F3F4F6',
+                            btnBg: '#F6F3F9',
+                            btnHover: '#EBE5F0',
+                            accent: '#FFB6C1',
+                            purpleSoft: '#E8D1EE',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px rgba(0, 0, 0, 0.03)',
+                        'float': '0 10px 30px rgba(0, 0, 0, 0.06)',
+                        'glow': '0 0 15px rgba(253, 176, 192, 0.4)',
+                    },
+                    animation: {
+                        blob: "blob 7s infinite",
+                        float: "float 4s ease-in-out infinite",
+                        floatSlow: "float 6s ease-in-out infinite",
+                        pulseSoft: "pulseSoft 3s ease-in-out infinite",
+                    },
+                    keyframes: {
+                        blob: {
+                            "0%": { transform: "translate(0px, 0px) scale(1)" },
+                            "33%": { transform: "translate(30px, -50px) scale(1.1)" },
+                            "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
+                            "100%": { transform: "translate(0px, 0px) scale(1)" },
+                        },
+                        float: {
+                            "0%, 100%": { transform: "translateY(0)" },
+                            "50%": { transform: "translateY(-8px)" },
+                        },
+                        pulseSoft: {
+                            "0%, 100%": { opacity: 1, transform: "scale(1)" },
+                            "50%": { opacity: 0.7, transform: "scale(0.95)" },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAFAFC;
+            color: #332E3A;
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+        .modal-open {
+            overflow: hidden;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+        
+        /* Glass card effect for sections */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="antialiased font-sans flex justify-center selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Main Container (Mobile Layout) -->
+    <main class="w-full max-w-[480px] min-h-screen relative pb-16 bg-white shadow-2xl sm:my-8 sm:rounded-[40px] overflow-hidden border border-gray-100">
+        
+        <!-- === AMBIENT BACKGROUND EFFECTS (Animated Blobs) === -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+            <!-- Top Pink Blob -->
+            <div class="absolute top-[-5%] left-[-10%] w-[300px] h-[300px] bg-pink-100 rounded-full mix-blend-multiply filter blur-[80px] opacity-70 animate-blob"></div>
+            <!-- Middle Purple Blob -->
+            <div class="absolute top-[30%] right-[-10%] w-[350px] h-[350px] bg-purple-100 rounded-full mix-blend-multiply filter blur-[90px] opacity-60 animate-blob animation-delay-2000"></div>
+            <!-- Bottom Blue Blob -->
+            <div class="absolute bottom-[10%] left-[5%] w-[250px] h-[250px] bg-blue-50 rounded-full mix-blend-multiply filter blur-[70px] opacity-70 animate-blob animation-delay-4000"></div>
+            
+            <!-- Floating Sparkle Background Details -->
+            <svg class="absolute top-[15%] right-[10%] w-4 h-4 animate-float opacity-50" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 13 9 18 12C13 14 12 22 12 22C12 22 11 14 6 12C11 9 12 2 12 2Z" fill="#FDB0C0"/></svg>
+            <svg class="absolute top-[45%] left-[8%] w-3 h-3 animate-floatSlow opacity-40 animation-delay-2000" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 13 9 18 12C13 14 12 22 12 22C12 22 11 14 6 12C11 9 12 2 12 2Z" fill="#B19CD9"/></svg>
+            <svg class="absolute bottom-[25%] right-[12%] w-5 h-5 animate-float opacity-40 animation-delay-4000" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 13 9 18 12C13 14 12 22 12 22C12 22 11 14 6 12C11 9 12 2 12 2Z" fill="#AEC6CF"/></svg>
+        </div>
+
+        <!-- === CONTENT (z-10 to stay above background) === -->
+        <div class="relative z-10">
+            
+            <!-- === BADGES & STATUS BAR SECTION (ส่วนสำคัญที่ต้องคงไว้ 100%) === -->
+            <div class="pt-6 px-6 flex flex-col gap-3 relative z-20">
+                <!-- Badges (ปุ่มกลมเล็กๆ ด้านบน) -->
+                <div class="flex justify-between items-center gap-2">
+                    <div class="flex gap-1.5">
+                        <span class="w-3 h-3 rounded-full bg-pink-400 animate-pulseSoft"></span>
+                        <span class="w-3 h-3 rounded-full bg-purple-300"></span>
+                        <span class="w-3 h-3 rounded-full bg-blue-300"></span>
+                    </div>
+                    <span class="text-[11px] font-heading font-semibold tracking-wider text-theme-textMuted bg-gray-100 px-2.5 py-1 rounded-full uppercase">Miori Studio Official</span>
+                </div>
+
+                <!-- Status Bar (แถบเช็คคิวงาน) -->
+                <div class="bg-gradient-to-r from-emerald-400/10 to-teal-400/10 border border-emerald-100 rounded-2xl p-3 flex justify-between items-center shadow-sm">
+                    <div class="flex items-center gap-2 text-[13px] font-medium text-emerald-800">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        สถานะคิวงาน: เปิดรับออเดอร์ปกติ
+                    </div>
+                    <span class="text-[11px] text-emerald-700 bg-white px-2 py-0.5 rounded-lg border border-emerald-100 font-medium">คิวว่าง</span>
+                </div>
+
+                <!-- ปุ่มเช็คคิวงานแบบเส้นประ -->
+                <a href="https://docs.google.com/spreadsheets/d/1-FdSIRlWdqaiypReK_ER95wd8PWxHJHZpHq2tXZRt6Q/edit?usp=drivesdk" target="_blank" class="w-full border-2 border-dashed border-purple-200 hover:border-purple-400 rounded-xl p-2.5 text-center text-xs font-medium text-purple-700 bg-purple-50/30 hover:bg-purple-50 transition-colors flex justify-center items-center gap-1.5 group">
+                    <i class="fa-regular fa-calendar-check text-purple-400 group-hover:scale-110 transition-transform"></i> 
+                    คลิกเพื่อตรวจสอบคิวงานของร้าน (Google Sheets)
+                </a>
+            </div>
+
+            <!-- Header Section (โครงสร้างเดิมทั้งหมด คงไว้ 100%) -->
+            <header class="pt-8 pb-6 px-6 text-center relative">
+                <!-- Floating code brackets behind title -->
+                <div class="absolute top-10 left-6 text-pink-200 opacity-40 text-3xl font-bold font-heading animate-float pointer-events-none">&lt;/&gt;</div>
+                <div class="absolute top-16 right-8 text-purple-200 opacity-40 text-2xl font-bold font-heading animate-floatSlow pointer-events-none">{ }</div>
+
+                <!-- แก้ไขรูปภาพ Banner จากที่แจ้งไว้ในฟอร์ม -->
+                <div class="w-24 h-24 bg-pink-50 rounded-full mx-auto mb-4 border-2 border-pink-100 shadow-sm flex items-center justify-center overflow-hidden relative group">
+                    <!-- แสดงสัญลักษณ์จำลองไฟล์รูป IMG_4828.jpeg เพื่อรอการใส่รูปจริง -->
+                    <i class="fa-regular fa-image text-3xl text-pink-300 group-hover:scale-110 transition-transform"></i>
+                    <div class="absolute inset-0 bg-black/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[10px] text-theme-textDark font-medium">IMG_4828.jpeg</div>
+                </div>
+
+                <h1 class="font-heading text-4xl font-bold text-theme-textDark mb-1 tracking-wide relative inline-block">
+                    miori studio
+                    <svg class="absolute -top-3 -right-5 w-6 h-6 animate-pulseSoft" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 13 9 18 12C13 14 12 22 12 22C12 22 11 14 6 12C11 9 12 2 12 2Z" fill="#FDB0C0"/></svg>
+                </h1>
+                <h2 class="font-heading text-xl text-theme-textMuted font-medium mb-6">Welcome to my shop</h2>
+                <p class="text-[15px] leading-relaxed text-theme-textDark">
+                    ร้านโมรับทำป้ายและออกแบบลายน้ำครบวงจร <br>
+                    งานสวยน่ารัก มีระบบสะสมแต้มสุดคุ้มให้ด้วยน้า <br>
+                    <span class="inline-block mt-3 font-medium bg-gradient-to-r from-pink-50 to-purple-50 border border-purple-100 px-5 py-1.5 rounded-full text-sm shadow-sm text-purple-800">เริ่มต้นเพียง 29.-</span>
+                </p>
+            </header>
+
+            <!-- Services Section -->
+            <section class="px-5 mb-8 relative">
+                <div class="glass-card p-6 rounded-[28px] shadow-soft border border-white/60 relative overflow-hidden">
+                    <!-- Cat Paw Decor (Top Right) -->
+                    <svg class="absolute -top-4 -right-4 w-20 h-20 opacity-[0.05] transform rotate-12 pointer-events-none" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M30 60 Q50 90 70 60 Q80 40 50 45 Q20 40 30 60 Z" fill="#2E2A36"/>
+                        <circle cx="28" cy="30" r="10" fill="#2E2A36"/>
+                        <circle cx="50" cy="18" r="12" fill="#2E2A36"/>
+                        <circle cx="72" cy="30" r="10" fill="#2E2A36"/>
+                    </svg>
+
+                    <h3 class="font-semibold text-lg mb-4 flex items-center gap-2 relative z-10">
+                        <i class="fa-solid fa-palette text-theme-textMuted text-sm bg-gray-100 p-2 rounded-full"></i> งานป้ายที่รับทำ
+                    </h3>
+                    
+                    <ul class="space-y-3 text-[15px] text-theme-textDark ml-1">
+                        <!-- Custom Crown SVG -->
+                        <li class="flex items-center gap-3">
+                            <div class="w-7 h-7 bg-pink-50 rounded-full flex justify-center items-center flex-shrink-0">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFB6C1"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+                            </div>
+                            <span>ป้ายแนวแฟรี่เทล</span>
+                        </li>
+                        <!-- Custom Gamepad SVG -->
+                        <li class="flex items-center gap-3">
+                            <div class="w-7 h-7 bg-purple-50 rounded-full flex justify-center items-center flex-shrink-0">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#B19CD9"><path d="M21.58 11.23l-1.85-6.18A3.01 3.01 0 0016.85 3H7.15a3.01 3.01 0 00-2.88 2.05L2.42 11.23a3.02 3.02 0 00.5 2.87c.6.8 1.63 1.15 2.62.9l2.8-.7h7.32l2.8.7c.98.25 2.01-.1 2.62-.9a3.02 3.02 0 00.5-2.87zM8 11H6V9H4V7h2V5h2v2h2v2H8v2zm8 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3-3a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>
+                            </div>
+                            <span>ป้ายแนวเมฆปุ๊กปิ๊ก v.2 / แนวความฝันชั่วนิรัน</span>
+                        </li>
+                        <!-- Custom Palette SVG -->
+                        <li class="flex items-center gap-3">
+                            <div class="w-7 h-7 bg-blue-50 rounded-full flex justify-center items-center flex-shrink-0">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#AEC6CF"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.18-.64-1.63-.38-.41-.61-.98-.61-1.58C13.25 15.01 14.37 13.89 15.75 13.89h1.87c2.97 0 5.38-2.41 5.38-5.39C23 5.37 18.07 2 12 2zm-4.5 8c-.83 0-1.5-.67-1.5-1.5S6.67 7 7.5 7 9 7.67 9 8.5 8.33 10 7.5 10zm3-3c-.83 0-1.5-.67-1.5-1.5S9.67 4 10.5 4 12 4.67 12 5.5 11.33 7 10.5 7zm4.5 0c-.83 0-1.5-.67-1.5-1.5S12.67 4 13.5 4 15 4.67 15 5.5 14.33 7 13.5 7zm3 3c-.83 0-1.5-.67-1.5-1.5S15.67 7 16.5 7 18 7.67 18 8.5 17.33 10 16.5 10z"/></svg>
+                            </div>
+                            <span>ป้ายแนวหมอกแห่งความฝัน / แนวกระดาษ</span>
+                        </li>
+                        <!-- Generic Sparkle -->
+                        <li class="flex items-center gap-3">
+                            <div class="w-7 h-7 bg-gray-50 rounded-full flex justify-center items-center flex-shrink-0">
+                                <i class="fa-solid fa-wand-magic-sparkles text-gray-400 text-[11px]"></i>
+                            </div>
+                            <span>ป้ายแนวเฮด / แนวน่ารัก และป้ายเรทต่างๆ</span>
+                        </li>
+                    </ul>
+
+                    <!-- Button to trigger Link Tree Modal -->
+                    <button onclick="openModal()" class="w-full mt-6 bg-theme-textDark text-white py-3.5 rounded-2xl font-medium text-[15px] flex justify-between items-center px-6 shadow-md hover:bg-[#25212A] active:scale-[0.98] transition-all relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform"></div>
+                        <span class="relative z-10 flex items-center gap-1.5"><i class="fa-solid fa-star text-yellow-400 drop-shadow-sm"></i> เลือกบล็อก/ตูน/ของตกแต่ง คลิก</span>
+                        <i class="fa-solid fa-chevron-right text-sm opacity-70 relative z-10 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                    <p class="text-center text-xs text-theme-textMuted mt-3">
+                        กดปุ่มด้านบนเพื่อเลือกแบบตกแต่งป้ายน้า
+                    </p>
+                </div>
+            </section>
+
+            <!-- Pricing Web Dev Section -->
+            <section class="px-5 mb-8 space-y-4">
+                <div class="glass-card p-6 rounded-[28px] shadow-soft border border-white/60 relative">
+                    <!-- Peeking Cat Decor Top Right -->
+                    <div class="absolute -top-7 right-4 w-16 h-16 z-0">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-sm hover:translate-y-[-5px] transition-transform duration-300 cursor-pointer">
+                            <path d="M20 50 L30 20 L50 40 L70 20 L80 50" fill="#2E2A36"/>
+                            <path d="M20 50 Q50 30 80 50 L80 100 L20 100 Z" fill="#2E2A36"/>
+                            <ellipse cx="40" cy="65" rx="5" ry="6" fill="#E8D1EE"/>
+                            <ellipse cx="60" cy="65" rx="5" ry="6" fill="#E8D1EE"/>
+                            <circle cx="41" cy="63" r="1.5" fill="#FFFFFF"/>
+                            <circle cx="61" cy="63" r="1.5" fill="#FFFFFF"/>
+                            <ellipse cx="30" cy="75" rx="5" ry="3" fill="#FFB6C1" opacity="0.8"/>
+                            <ellipse cx="70" cy="75" rx="5" ry="3" fill="#FFB6C1" opacity="0.8"/>
+                            <path d="M47 75 Q50 78 53 75" stroke="#E8D1EE" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="font-semibold text-lg mb-3 flex items-center gap-2 relative z-10">
+                        <i class="fa-solid fa-tags text-theme-textMuted bg-gray-100 p-2 rounded-full text-xs"></i> เรทราคารับทำป้าย & ลายน้ำ
+                    </h3>
+                    <div class="bg-gradient-to-r from-theme-btnBg to-purple-50 border border-purple-50/50 rounded-2xl p-4 mb-4 relative z-10">
+                        <div class="font-semibold text-lg text-theme-textDark">🎨 ป้ายเริ่มต้น 59.- | ลายน้ำ 29.-</div>
+                        <div class="text-[13px] mt-1 text-theme-textMuted">(ราคาเริ่มต้นน่ารักเป็นกันเอง สอบถามเพิ่มเติมได้เลยค่ะ)</div>
+                    </div>
+                    
+                    <div class="text-[14px] space-y-2 mb-5 relative z-10">
+                        <div class="font-medium text-theme-textDark flex items-center gap-1.5"><i class="fa-solid fa-caret-right text-pink-300"></i> แยกตามประเภทแนวป้าย:</div>
+                        <ul class="space-y-1.5 text-theme-textMuted ml-4 border-l-2 border-pink-100 pl-3">
+                            <li>ป้ายแนวกระดาษ / แขนน่ารัก เริ่มต้น <span class="text-theme-textDark font-medium">59.-</span></li>
+                            <li>ป้ายแนวเมฆปุ๊กปิ๊ก v.2 / แนวความฝันชั่วนิรัน เริ่มต้น <span class="text-theme-textDark font-medium">69.-</span></li>
+                            <li>ป้ายแนวหมอกแห่งความฝัน เริ่มต้น <span class="text-theme-textDark font-medium">79.-</span></li>
+                            <li>ป้ายเรทต่างๆ เริ่มต้น <span class="text-theme-textDark font-medium">79.-</span></li>
+                            <li>ป้ายแนวแฟรี่เทล เริ่มต้น <span class="text-theme-textDark font-medium">89.-</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- ลิงก์ตัวอย่างงานหลักของร้าน miori studio -->
+                    <a href="https://drive.google.com/drive/folders/1wVEoPH3lRjf0TdAi-NZPddQ5QYRO0_DD" target="_blank" class="block text-center bg-pink-50 border border-pink-100 text-pink-700 py-3 rounded-2xl text-[14px] font-medium hover:bg-pink-100 transition shadow-sm active:scale-95 mb-4 relative z-10 group">
+                        <i class="fa-solid fa-images text-pink-400 mr-1.5 group-hover:scale-110 transition-transform"></i> ดูอัลบั้มตัวอย่างงาน คลิกเลย
+                    </a>
+                    
+                    <div class="mt-4 text-[13px] text-emerald-700 bg-emerald-50/80 border border-emerald-100 px-3 py-2.5 rounded-xl text-center shadow-sm relative z-10">
+                        <i class="fa-solid fa-gift mr-1"></i> สั่งป้ายร้านเรามีระบบสะสมแต้มให้ด้วยน้า! 🎁
+                    </div>
+                </div>
+            </section>
+
+            <!-- Terms & Process Section -->
+            <section class="px-5 mb-8">
+                <div class="glass-card p-6 rounded-[28px] shadow-soft border border-white/60">
+                    <h3 class="font-semibold text-lg mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-theme-textMuted bg-gray-100 p-2 rounded-full text-xs"></i> ขั้นตอน & เงื่อนไขการสั่งงาน
+                    </h3>
+                    <ul class="space-y-3 text-[14px] text-theme-textDark">
+                        <li class="flex items-start gap-2.5">
+                            <div class="mt-1 w-1.5 h-1.5 rounded-full bg-pink-300 flex-shrink-0"></div> 
+                            <span>ตามปกติรองาน 4–8 ชั่วโมง แล้วแต่คิวของวันนั้น ๆ</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <div class="mt-1 w-1.5 h-1.5 rounded-full bg-pink-300 flex-shrink-0"></div> 
+                            <span>งานเร่งด่วน คิดราคาเพิ่มเป็น *2 ของราคางานปกติ</span>
+                        </li>
+                    </ul>
+
+                    <div class="bg-gray-50/50 rounded-2xl p-4 mt-6 border border-gray-100">
+                        <h4 class="font-medium mb-3 text-theme-textDark flex items-center gap-1.5"><i class="fa-solid fa-cart-arrow-down text-purple-300"></i> ขั้นตอนการสั่งทำป้าย</h4>
+                        <ol class="space-y-3 text-[13.5px] text-theme-textDark list-decimal list-inside ml-1">
+                            <li class="leading-relaxed">ดูตัวอย่างงาน บล็อก และตูนของตกแต่งที่ลิงก์ด้านบนก่อนสั่งซื้อ</li>
+                            <li class="leading-relaxed">สนใจป้ายไหน ตูนตัวไหน โทนสีอะไร ให้ส่งพาเลทสีให้ทางร้าน และระบุรายละเอียดข้อความที่ต้องการใส่ในป้ายให้ละเอียดถี่ถ้วน</li>
+                            <li class="leading-relaxed">โอนเงินหลังจากบรีฟงานเสร็จสิ้น โดยระบบจะยึดหลัก <span class="text-purple-700 font-medium">โอนเงิน = ลงคิวเริ่มงาน</span> เท่านั้น (ราคาเหมารับผ่อน/มัดจำสามารถสอบถามก่อนได้ค่ะ)</li>
+                            <li class="leading-relaxed">รอร้านส่งงานให้ตรวจสอบความถูกต้องภายในระยะเวลาที่กำหนด</li>
+                        </ol>
+                    </div>
+
+                    <div class="mt-5 text-[12px] text-theme-textMuted leading-relaxed bg-theme-noteBg p-4 rounded-2xl border border-gray-50/50">
+                        <span class="font-medium text-theme-textDark"><i class="fa-solid fa-circle-info text-pink-300 mr-1"></i>#หมายเหตุสำคัญ</span> ลูกค้าพิมพ์บรีฟรายละเอียดแบบไหนมา จะได้รับงานตามแบบที่พิมพ์มาเลยนะคะ รบกวนตรวจสอบความถูกต้องให้ละเอียดถี่ถ้วนก่อนส่งฟอร์มบรีฟงานให้ทางร้านน้า 💖
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rules Section -->
+            <section class="px-5 mb-8">
+                <div class="bg-[#FFF4F4]/90 backdrop-blur-sm p-6 rounded-[28px] border border-[#FFE8E8] shadow-sm relative overflow-hidden">
+                    <svg class="absolute -right-4 -top-4 w-20 h-20 text-red-50 opacity-50" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z"/></svg>
+                    
+                    <h3 class="font-semibold text-lg mb-3 text-red-800 text-center relative z-10 flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-map-pin text-red-400"></i> กฎของร้าน <i class="fa-solid fa-map-pin text-red-400"></i>
+                    </h3>
+                    <ul class="space-y-2 text-[14px] text-red-900 relative z-10">
+                        <li class="flex items-start gap-2 bg-white/40 p-2 rounded-xl">
+                            <i class="fa-solid fa-xmark text-red-400 mt-0.5"></i>
+                            <span>โอนเงินเพื่อลงคิวแล้ว ทางร้านไม่คืนเงินให้ทุกกรณี ไม่ว่าจะราคาเริ่มต้นหรือจ่ายเต็มจำนวนแล้วก็ตาม</span>
+                        </li>
+                        <li class="flex items-start gap-2 bg-white/40 p-2 rounded-xl">
+                            <i class="fa-solid fa-xmark text-red-400 mt-0.5"></i>
+                            <span>หากขอยกเลิกออเดอร์หลังจากที่ร้านตรวจงานเสร็จแล้ว จะไม่มีการคืนเงินทุกกรณี และทางร้านจะส่งมอบงานให้ตามปกติค่ะ</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- EXACT REPLICA OF THE CONTACT SECTION FROM IMAGE -->
+            <section class="px-5 mt-16 mb-12 flex flex-col items-center relative">
+                
+                <!-- Cute Cat SVG (Matched to image) -->
+                <div class="mb-4 relative">
+                    <!-- Subtle glow behind cat -->
+                    <div class="absolute inset-0 bg-purple-200 rounded-full blur-xl opacity-40"></div>
+                    <svg class="relative z-10 hover:rotate-12 transition-transform duration-300 cursor-pointer" width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 16 L20 28 C20 28, 30 25, 40 28 L46 16 L48 34 C50 46, 44 52, 30 52 C16 52, 10 46, 12 34 Z" fill="#2E2A36"/>
+                        <ellipse cx="22" cy="36" rx="3.5" ry="3" fill="#E8D1EE" />
+                        <ellipse cx="38" cy="36" rx="3.5" ry="3" fill="#E8D1EE" />
+                        <circle cx="23" cy="35" r="1" fill="#FFFFFF" />
+                        <circle cx="39" cy="35" r="1" fill="#FFFFFF" />
+                        <path d="M28 42 Q30 44 32 42" stroke="#E8D1EE" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+
+                <!-- Contact Header with Sparkle -->
+                <div class="relative mb-6">
+                    <h2 class="font-heading text-2xl font-bold text-theme-textDark tracking-wide">Contact</h2>
+                    <!-- Sparkle SVG (Top right) animate-pulseSoft -->
+                    <div class="absolute -top-4 -right-8 animate-pulseSoft">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C12 2 13 9 18 12C13 14 12 22 12 22C12 22 11 14 6 12C11 9 12 2 12 2Z" fill="#FDB0C0"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Contact Buttons -->
+                <div class="w-full max-w-[320px] space-y-3 relative z-10">
+                    <!-- Row: Facebook Link ของร้าน miori studio -->
+                    <div class="w-full">
+                        <a href="https://www.facebook.com/profile.php?id=61586035258954" target="_blank" class="w-full bg-white/80 backdrop-blur-md border border-gray-100 text-theme-textDark rounded-full py-3.5 px-4 flex justify-center items-center gap-2 text-[15px] font-medium transition hover:bg-theme-btnHover active:scale-95 shadow-sm">
+                            <i class="fa-brands fa-facebook text-[#938B9E] text-lg"></i> ติดต่อทาง Facebook Fanpage
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="text-center pb-8 pt-4 relative z-10">
+                <p class="text-theme-textDark font-medium flex items-center justify-center gap-2 text-[15px] bg-white/50 inline-flex px-6 py-2 rounded-full backdrop-blur-sm border border-white">
+                    <span class="text-yellow-400 animate-pulseSoft">✨</span> ขอบคุณที่ไว้วางใจ miori studio <span class="text-yellow-400 animate-pulseSoft">✨</span>
+                </p>
+            </footer>
+        </div>
+
+        <!-- === LINK TREE MODAL (รวมบล็อก ตูน ของตกแต่งให้อยู่ด้วยกันตามสั่ง) === -->
+        <div id="linkModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-5 transition-opacity duration-300 opacity-0 pointer-events-none">
+            <!-- Backdrop -->
+            <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeModal()"></div>
+            
+            <!-- Modal Content -->
+            <div id="modalContent" class="glass-panel w-full max-w-[480px] rounded-[32px] p-6 relative z-10 transform scale-95 transition-all duration-300 shadow-2xl border border-white/50 flex flex-col max-h-[90vh]">
+                
+                <!-- ปุ่มกากบาทปิด -->
+                <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 bg-gray-100/80 rounded-full flex items-center justify-center text-gray-500 hover:bg-pink-100 hover:text-pink-500 transition-colors z-20 shadow-sm">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+
+                <h3 class="font-sans text-xl font-bold text-center mb-6 mt-2 text-theme-textDark flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-layer-group text-pink-400 text-xl"></i> เมนูเลือกของตกแต่งป้าย
+                </h3>
+                
+                <!-- เนื้อหาข้างในสำหรับร้าน miori studio -->
+                <div class="overflow-y-auto pr-2 pb-2 space-y-4 scrollbar-hide">
+                    
+                    <p class="text-xs text-center text-theme-textMuted mb-2">กรุณาเลือกดูแบบที่ต้องการก่อนทำการสั่งซื้อและส่งบรีฟงานนะคะ</p>
+
+                    <!-- ปุ่มเลือกบล็อก -->
+                    <a href="https://drive.google.com/drive/folders/1DrbeXs69UWEV-7M1MyYU0feF4Ss5QKyD" target="_blank" class="flex items-center justify-between bg-white hover:bg-pink-50/50 p-4 rounded-xl text-[14px] text-theme-textDark font-medium transition shadow-sm border border-pink-50 group">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-border-all text-pink-400 group-hover:scale-110 transition-all"></i> 1. เลือกบล็อกป้ายงาน
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-300"></i>
+                    </a>
+
+                    <!-- ปุ่มเลือกตูน -->
+                    <a href="https://drive.google.com/drive/folders/1w4i7tAcvXdWSPWB0gS5XiRjlO_4qGyAb" target="_blank" class="flex items-center justify-between bg-white hover:bg-purple-50/50 p-4 rounded-xl text-[14px] text-theme-textDark font-medium transition shadow-sm border border-purple-50 group">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-face-smile text-purple-400 group-hover:scale-110 transition-all"></i> 2. เลือกตัวการ์ตูน (ตูน)
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-300"></i>
+                    </a>
+
+                    <!-- ปุ่มเลือกของตกแต่ง -->
+                    <a href="https://drive.google.com/drive/folders/1nIJcg_vhLkPfRDJAE8nySf55U2UMe2yO" target="_blank" class="flex items-center justify-between bg-white hover:bg-blue-50/50 p-4 rounded-xl text-[14px] text-theme-textDark font-medium transition shadow-sm border border-blue-50 group">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-wand-magic-sparkles text-blue-400 group-hover:scale-110 transition-all"></i> 3. เลือกของตกแต่งป้าย
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-300"></i>
+                    </a>
+
+                    <!-- ลิงก์อัลบั้มรวมผลงานหลักเสริมท้ายใน Modal -->
+                    <div class="pt-4 border-t border-gray-100">
+                        <a href="https://drive.google.com/drive/folders/1wVEoPH3lRjf0TdAi-NZPddQ5QYRO0_DD" target="_blank" class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-purple-50 to-pink-50 text-purple-700 py-3.5 rounded-xl text-[14px] font-medium transition active:scale-95 border border-purple-100 shadow-sm hover:shadow-md">
+                            <i class="fa-regular fa-images text-lg"></i> ดูคลังภาพตัวอย่างงานทั้งหมดคลิกที่นี่
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal Scripts -->
+    <script>
+        const modal = document.getElementById('linkModal');
+        const modalContent = document.getElementById('modalContent');
+        const body = document.body;
+
+        function openModal() {
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+                body.classList.add('modal-open');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                body.classList.remove('modal-open');
+            }, 300);
+        }
+    </script>
+</body>
+</html>
